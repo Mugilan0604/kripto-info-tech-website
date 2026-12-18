@@ -12,7 +12,7 @@ import { scrollToTarget } from '../hooks/useLenis';
 function Card({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
   const dark = p.tone === 'dark';
   return (
-    <motion.article layoutId={`card-${p.n}`} data-card className={`group relative flex flex-col overflow-hidden rounded-[32px] p-5 sm:p-7 ${dark ? 'scope-dark bg-night text-paper' : 'bg-card text-ink ring-1 ring-line'}`}>
+    <motion.article layoutId={`card-${p.n}`} data-card className={`group relative flex flex-col overflow-hidden rounded-[32px] p-5 transition-shadow sm:p-7 ${dark ? 'scope-dark bg-night text-paper ring-1 ring-blue/25 hover:ring-blue/70' : 'bg-card text-ink ring-1 ring-line'}`}>
       <button onClick={() => onOpen(p)} className="relative block w-full overflow-hidden rounded-2xl text-left" aria-label={`Open ${p.short} details`}>
         <div className="relative aspect-[1200/640] overflow-hidden rounded-2xl bg-white">
           <img data-par src={p.image} alt={`${p.app} concept dashboard preview`} loading="lazy" className="absolute inset-x-0 top-0 h-[112%] w-full object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.045]" />
@@ -27,7 +27,7 @@ function Card({ p, onOpen }: { p: Project; onOpen: (p: Project) => void }) {
           <p className={`flex flex-wrap items-center gap-x-3 gap-y-2 text-[.7rem] font-bold uppercase tracking-[.22em] ${dark ? 'text-paper/55' : 'text-mute'}`}><span className="rounded-full bg-coral px-3 py-1 text-[.62rem] tracking-[.16em] text-white">{portfolioIntro.badge}</span>{p.category}</p>
           <h3 className="mt-2 text-[clamp(1.5rem,2.4vw,2.2rem)] font-extrabold leading-[1.05] tracking-[-.03em]">{p.short}</h3>
         </div>
-        <span className="shrink-0 whitespace-nowrap text-[.8rem] font-bold tracking-[.14em] text-accent">{p.n} / 03</span>
+        <span className="shrink-0 whitespace-nowrap text-[.8rem] font-bold tracking-[.14em] text-sky">{p.n} / 03</span>
       </div>
       <p className={`mt-3 max-w-[44ch] ${dark ? 'text-paper/65' : 'text-mute'}`}>{p.overview}</p>
       <p className={`mt-4 text-[.78rem] ${dark ? 'text-paper/45' : 'text-mute/80'}`}>{portfolioIntro.disclaimer}</p>
@@ -84,7 +84,7 @@ export default function Works() {
   return (
     <section id="works" ref={ref} className="relative -mt-8 rounded-t-[36px] bg-ivory px-5 py-24 sm:px-10 md:rounded-t-[56px] md:py-36">
       <div className="mx-auto max-w-[1360px]">
-        <p className="kicker"><b className="mr-3 text-accent">01</b>{portfolioIntro.kicker}</p>
+        <p className="kicker"><b className="mr-3 text-sky">01</b>{portfolioIntro.kicker}</p>
         <PointerHeading className="display mt-5 text-[clamp(2.1rem,5.4vw,4.8rem)]" label={`${portfolioIntro.line1} ${portfolioIntro.line2}`} lines={[words(portfolioIntro.line1), words(portfolioIntro.line2, true)]} />
         <p className="mt-6 max-w-[52ch] text-[1.08rem] text-mute">{portfolioIntro.note}</p>
         <div className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">

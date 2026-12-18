@@ -8,7 +8,8 @@ function Brand({ light = false }: { light?: boolean }) {
   const letters = company.short.toUpperCase().split('');
   const hi = Math.max(0, letters.indexOf('I'));
   return (
-    <a href="#top" onClick={(e) => { e.preventDefault(); scrollToTarget(0); }} className="flex items-baseline gap-3 no-underline" aria-label={`${company.name} â€“ top`}>
+    <a href="#top" onClick={(e) => { e.preventDefault(); scrollToTarget(0); }} className="flex items-center gap-3 no-underline" aria-label={`${company.name} â€“ top`}>
+      <img src="/favicon.png" alt="" width={44} height={44} className="logo-blend h-11 w-11 shrink-0 object-contain" />
       <b className={`text-[1.2rem] font-extrabold tracking-[.34em] -mr-[.34em] ${light ? 'text-paper' : 'text-ink'}`}>
         {letters.map((c, i) => <span key={i} className={i === hi ? 'text-accent' : ''}>{c}</span>)}
       </b>
@@ -47,7 +48,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-3 px-5 py-4 sm:px-10 sm:py-5">
           <Brand />
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToTarget('#contact'); }} className="hidden h-[44px] items-center rounded-full border border-line bg-card/70 px-5 text-[.9rem] font-semibold no-underline transition-colors hover:border-ink md:inline-flex">Contact us</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToTarget('#contact'); }} className="hidden h-[44px] items-center rounded-full border border-blue/40 bg-card/70 px-5 text-[.9rem] font-semibold no-underline transition-colors hover:border-ink md:inline-flex">Contact us</a>
             <button ref={menuBtn} className="flex h-[44px] items-center gap-2.5 rounded-full bg-ink px-5 text-[.9rem] font-semibold text-ivory transition-colors hover:bg-coral hover:text-white" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>
               Menu
               <svg width="18" height="11" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1.5h18M1 10.5h18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
@@ -75,7 +76,7 @@ export default function Header() {
                 {nav.map((n, i) => (
                   <motion.li key={n.href} initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: still ? 0 : 0.25 + i * 0.07, duration: still ? 0.01 : 0.7, ease: [0.16, 1, 0.3, 1] }}>
                     <a href={n.href} onClick={(e) => { e.preventDefault(); go(n.href); }} className="group flex items-baseline gap-5 py-1.5 text-[clamp(2rem,min(7vw,10svh),5.5rem)] font-extrabold leading-[1.08] tracking-[-.04em] text-paper/50 no-underline transition-colors hover:text-accent focus-visible:text-accent">
-                      <small className="translate-y-[-.9em] text-[.75rem] font-bold tracking-[.2em] text-accent">{String(i + 1).padStart(2, '0')}</small>{n.label}
+                      <small className="translate-y-[-.9em] text-[.75rem] font-bold tracking-[.2em] text-sky">{String(i + 1).padStart(2, '0')}</small>{n.label}
                     </a>
                   </motion.li>
                 ))}

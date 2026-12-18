@@ -31,12 +31,12 @@ export default function About() {
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
       <div className="mx-auto grid max-w-[1360px] items-center gap-12 md:grid-cols-[1.05fr_1fr] md:gap-20">
         <div data-rise>
-          <div data-shot className="rounded-[28px] bg-night p-4 sm:p-6">
+          <div data-shot className="rounded-[28px] bg-night p-4 ring-1 ring-line sm:p-6">
             <div className="overflow-hidden rounded-xl bg-white"><img src={projects[0].image} alt="Dashboard preview from one of our concept projects" loading="lazy" className="aspect-[1200/640] w-full object-cover object-top" /></div>
           </div>
         </div>
         <div>
-          <p data-rise className="kicker"><b className="mr-3 text-accent">02</b>{about.kicker}</p>
+          <p data-rise className="kicker"><b className="mr-3 text-sky">02</b>{about.kicker}</p>
           <div data-rise><PointerHeading handSize={1.45} clearance={1.7} className="display mt-5 text-[clamp(2.2rem,5vw,4.4rem)]" label={about.heading} lines={[['Who', { t: 'We', c: true }, { t: 'Are', c: true }]]} /></div>
           <p data-rise className="mt-6 max-w-[50ch] text-[1.08rem] leading-relaxed text-mute">
             {about.body}
@@ -46,7 +46,7 @@ export default function About() {
           </ul>
           <div data-rise className="mt-9 flex flex-wrap items-center gap-5">
             <Badge label="Scope" tone="bg-coral text-white" delay="0s" />
-            <Badge label="Build" tone="bg-night text-paper" delay="-3s" />
+            <Badge label="Build" tone="bg-white text-[#05060c]" delay="-3s" />
             <Badge label="Test" tone="bg-amber text-white" delay="-6s" />
             <a href="#works" onClick={(e) => { e.preventDefault(); scrollToTarget('#works'); }} className="ml-2 inline-flex items-center gap-2 border-b-2 border-coral pb-1 text-[.9rem] font-bold no-underline hover:text-accent">
               {about.link} <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>

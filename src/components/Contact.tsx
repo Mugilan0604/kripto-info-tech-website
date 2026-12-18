@@ -6,7 +6,7 @@ import { scrollToTarget } from '../hooks/useLenis';
 import { company, contact, contactSection, footer } from '../data/content';
 import PointerHeading from './PointerHeading';
 
-const field = 'w-full text-ellipsis rounded-3xl font-normal normal-case tracking-normal border border-paper/20 bg-paper/5 px-5 text-[1.2rem] leading-tight text-paper placeholder:text-paper/40 focus:border-coral focus:outline-none focus:ring-4 focus:ring-coral/20';
+const field = 'w-full text-ellipsis rounded-3xl font-normal normal-case tracking-normal border border-paper/20 bg-paper/5 px-5 text-[1.2rem] leading-tight text-paper placeholder:text-paper/40 focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/25';
 const label = 'grid content-start gap-2.5 text-[.9rem] font-bold uppercase tracking-[.14em] text-paper/75';
 const ctl = 'h-[64px] ';
 const sel = 'select-arrow pr-12 ';
@@ -63,7 +63,7 @@ export default function Contact() {
     <section id="contact" ref={ref} className="scope-dark relative -mt-8 rounded-t-[36px] bg-night px-5 pb-10 pt-24 text-paper sm:px-10 md:rounded-t-[56px] md:pt-36">
       <div className="mx-auto grid max-w-[1360px] gap-14 md:grid-cols-[1.05fr_1fr] md:gap-20">
         <div className="md:order-2">
-          <p data-rise className="kicker !text-paper/60"><b className="mr-3 text-accent">09</b>{contactSection.kicker}</p>
+          <p data-rise className="kicker !text-paper/60"><b className="mr-3 text-sky">09</b>{contactSection.kicker}</p>
           <div data-rise><PointerHeading handSize={1.35} className="display mt-5 text-[clamp(2.4rem,6.4vw,5.6rem)]" label={contactSection.headingLabel} lines={[words(contactSection.line1), words(contactSection.line2, true)]} /></div>
           <p data-rise className="mt-6 max-w-[48ch] text-[1.25rem] leading-relaxed text-paper/75">{contactSection.description}</p>
           <a data-rise href={`mailto:${contact.email}`} className="mt-9 inline-block border-b-2 border-coral pb-1 text-[clamp(1.3rem,3vw,2.2rem)] font-extrabold tracking-[-.025em] no-underline hover:text-accent">{contact.email}</a>

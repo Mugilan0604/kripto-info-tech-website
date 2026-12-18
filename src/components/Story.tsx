@@ -12,7 +12,7 @@ export function StoryOne() {
   return (
     <section className="relative grid min-h-[100svh] content-center overflow-hidden bg-ivory px-5 py-28 sm:px-10">
       <div className="relative z-10 mx-auto w-full max-w-[1360px]">
-        <p className="kicker relative z-10"><b className="mr-3 text-accent">03</b>{scenes.process.kicker}</p>
+        <p className="kicker relative z-10"><b className="mr-3 text-sky">03</b>{scenes.process.kicker}</p>
         <h2 className={`${big} mt-6 text-[clamp(3rem,11.5vw,10.5rem)]`} aria-label={`${scenes.process.line1} ${scenes.process.line2}`}>
           <span className="line-mask"><span data-line>{scenes.process.line1}</span></span>
           <span className="line-mask"><span data-line className="text-accent">{scenes.process.line2}</span></span>
@@ -31,7 +31,7 @@ export function StoryTwo() {
   return (
     <section className="relative grid min-h-[100svh] content-center overflow-hidden bg-ivory-2 px-5 py-24 sm:px-10">
       <div className="relative z-10 mx-auto w-full max-w-[1360px]">
-        <p className="kicker"><b className="mr-3 text-accent">04</b>{scenes.mission.kicker}</p>
+        <p className="kicker"><b className="mr-3 text-sky">04</b>{scenes.mission.kicker}</p>
         <h2 className="mt-6" aria-label={lines.join(' ')}>
           {lines.map((l) => (
             <span key={l} className={`${big} relative block text-[clamp(3rem,12.5vw,11.5rem)] leading-[.98]`} aria-hidden="true">
@@ -52,7 +52,7 @@ export function StoryThree() {
   return (
     <section className="relative grid min-h-[100svh] content-center overflow-hidden bg-ivory px-5 py-28 sm:px-10">
       <div className="relative z-10 mx-auto w-full max-w-[1360px]">
-        <p className="kicker"><b className="mr-3 text-accent">05</b>{scenes.why.kicker}</p>
+        <p className="kicker"><b className="mr-3 text-sky">05</b>{scenes.why.kicker}</p>
         <h2 className={`${big} mt-6 text-[clamp(2.7rem,10.5vw,9.5rem)]`} aria-label={`${scenes.why.line1} ${scenes.why.line2}`}>
           <span className="line-mask"><span data-line>{scenes.why.line1}</span></span>
           <span className="line-mask"><span data-line className="text-accent">{scenes.why.line2}</span></span>
@@ -79,7 +79,7 @@ export function StoryFour() {
       <span data-blob className="pointer-events-none absolute -right-20 bottom-[8%] h-[360px] w-[360px] rounded-full bg-amber/10 blur-[100px]" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 opacity-[.18] [background-image:radial-gradient(circle,#ffffff_1px,transparent_1.4px)] [background-size:34px_34px]" aria-hidden="true" />
       <div className="relative z-10 mx-auto w-full max-w-[1360px]">
-        <p data-rise className="kicker !text-paper/60"><b className="mr-3 text-accent">06</b>{scenes.vision.kicker}</p>
+        <p data-rise className="kicker !text-paper/60"><b className="mr-3 text-sky">06</b>{scenes.vision.kicker}</p>
         <h2 data-rise className={`${big} outline-text [--stroke:#ffffff] [--fill:var(--night)] mt-6 text-[clamp(2.8rem,10.5vw,9.5rem)] leading-[.98]`}>{scenes.vision.heading}</h2>
         <p data-rise className="mt-9 max-w-[46ch] text-[clamp(1rem,1.5vw,1.2rem)] leading-relaxed text-paper/70">{scenes.vision.body}</p>
       </div>
