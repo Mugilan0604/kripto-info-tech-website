@@ -1,7 +1,7 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMotion } from '../context';
-import { scrollToTarget } from '../hooks/useLenis';
+import { scrollToTarget, getLenis } from '../hooks/useLenis';
 import { company, nav, contact } from '../data/content';
 
 function Brand({ light = false }: { light?: boolean }) {
@@ -37,7 +37,7 @@ export default function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
   const wasOpen = useRef(false);
-  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; if (!open && wasOpen.current) menuBtn.current?.focus({ preventScroll: true }); wasOpen.current = open; }, [open]);
+  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; if (open) getLenis()?.stop(); else getLenis()?.start(); if (!open && wasOpen.current) menuBtn.current?.focus({ preventScroll: true }); wasOpen.current = open; }, [open]);
 
   const go = (href: string) => { setOpen(false); setTimeout(() => scrollToTarget(href), 80); };
 
@@ -60,7 +60,7 @@ export default function Header() {
         {open && (
           <motion.div
             id="menu" role="dialog" aria-modal="true" aria-label="Site menu"
-            className="scope-dark fixed inset-0 z-[70] flex flex-col overflow-auto bg-night text-paper"
+            data-lenis-prevent className="scope-dark fixed inset-0 z-[70] flex flex-col overflow-auto overscroll-contain bg-night text-paper"
             initial={{ clipPath: 'inset(0 0 100% 0 round 0 0 40px 40px)' }}
             animate={{ clipPath: 'inset(0 0 0% 0 round 0 0 0px 0px)' }}
             exit={{ clipPath: 'inset(0 0 100% 0 round 0 0 40px 40px)' }}
@@ -74,7 +74,7 @@ export default function Header() {
               <ul>
                 {nav.map((n, i) => (
                   <motion.li key={n.href} initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: still ? 0 : 0.25 + i * 0.07, duration: still ? 0.01 : 0.7, ease: [0.16, 1, 0.3, 1] }}>
-                    <a href={n.href} onClick={(e) => { e.preventDefault(); go(n.href); }} className="group flex items-baseline gap-5 py-1.5 text-[clamp(2.3rem,7vw,5.5rem)] font-extrabold leading-[1.08] tracking-[-.04em] text-paper/50 no-underline transition-colors hover:text-paper">
+                    <a href={n.href} onClick={(e) => { e.preventDefault(); go(n.href); }} className="group flex items-baseline gap-5 py-1.5 text-[clamp(2rem,min(7vw,10svh),5.5rem)] font-extrabold leading-[1.08] tracking-[-.04em] text-paper/50 no-underline transition-colors hover:text-accent focus-visible:text-accent">
                       <small className="translate-y-[-.9em] text-[.75rem] font-bold tracking-[.2em] text-accent">{String(i + 1).padStart(2, '0')}</small>{n.label}
                     </a>
                   </motion.li>
@@ -82,9 +82,9 @@ export default function Header() {
               </ul>
             </nav>
             <p className="mx-auto flex w-full max-w-[1240px] flex-wrap gap-x-8 gap-y-3 px-5 pb-9 text-[.95rem] font-semibold text-paper/60 sm:px-10">
-              <a href={`mailto:${contact.email}`} className="no-underline hover:text-paper">{contact.email}</a>
-              <a href={contact.whatsapp} target="_blank" rel="noopener" className="no-underline hover:text-paper">WhatsApp</a>
-              <a href={contact.linkedin} target="_blank" rel="noopener" className="no-underline hover:text-paper">LinkedIn</a>
+              <a href={`mailto:${contact.email}`} className="no-underline transition-colors hover:text-accent">{contact.email}</a>
+              <a href={contact.whatsapp} target="_blank" rel="noopener" className="no-underline transition-colors hover:text-accent">WhatsApp</a>
+              <a href={contact.linkedin} target="_blank" rel="noopener" className="no-underline transition-colors hover:text-accent">LinkedIn</a>
             </p>
           </motion.div>
         )}
