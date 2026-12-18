@@ -1,0 +1,8 @@
+node_modules/
+dist/
+shots/
+*.pid
+*.log
+.DS_Store
+# Hand photos are no longer used on the site and their licence was never confirmed.
+public/hands/
