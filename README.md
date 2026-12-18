@@ -17,3 +17,7 @@ All copy, contact details, services, team and projects live in `src/data/content
 - Team photos: add `name` and `photo` to a member in `team`.
 - Contact form: enquiries are sent through FormSubmit (`contact.formEndpoint`). The first submission emails an activation link to the business address; click it once.
 - Portfolio projects are labelled demo / concept projects with sample data.
+
+## Deploy
+
+Build command `npm run build`, output folder `dist`. Both Vercel and Netlify pick this up from `vercel.json` / `netlify.toml`: import the GitHub repo and deploy.
